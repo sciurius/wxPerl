@@ -11,6 +11,7 @@
 #############################################################################
 
 #include <wx/log.h>
+#include <wx/frame.h>
 #include "cpp/log.h"
 
 MODULE=Wx PACKAGE=Wx::Log

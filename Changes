@@ -1,5 +1,11 @@
 Revision history for Perl extension Wx.
 
+3.011 2026-12-08
+
+    - Solve some compile problems due to stricter compilers and
+      toolchains, in particular on newer macOS platforms. Thanks to
+      Robin Brown for providing the fix.
+
 3.010 2026-08-04
 
     - Solve some compile problems due to stricter compilers and toolchains.
