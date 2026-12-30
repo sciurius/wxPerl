@@ -16,7 +16,8 @@ use Wx::build::MakeMaker;
 
 wxWriteMakefile( NAME         => 'Wx::Help',
                  VERSION_FROM => 'lib/Wx/Help.pm',
-                 WX_CORE_LIB  => 'core base',
+                 # <wx/help.h> pulls in inline wxHtmlHelpController methods
+                 WX_CORE_LIB  => 'html core base',
                );
 
 # local variables:

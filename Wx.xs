@@ -326,8 +326,19 @@ _load_plugin( string, int flags = 0 /* to be compatible with dl_load_file */ )
     delete new wxMediaCtrl();
 #endif
 #endif
-    wxDynamicLibrary *lib = wxPluginManager::LoadLibrary( string, wxDL_VERBATIM );
-    RETVAL = PTR2IV( lib->GetLibHandle() );
+    wxDynamicLibrary *lib;
+#if wxUSE_LOG
+    // the default log target would delay or drop the reason for a failure
+    wxLogBuffer log;
+    wxLog *oldlog = wxLog::SetActiveTarget( &log );
+#endif
+    lib = wxPluginManager::LoadLibrary( string, wxDL_VERBATIM );
+#if wxUSE_LOG
+    wxLog::SetActiveTarget( oldlog );
+    if( !lib && !log.GetBuffer().empty() )
+        warn( "%s", (const char*)log.GetBuffer().utf8_str() );
+#endif
+    RETVAL = lib ? PTR2IV( lib->GetLibHandle() ) : 0;
   OUTPUT:
     RETVAL
 
