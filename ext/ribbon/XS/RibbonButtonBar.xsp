@@ -53,32 +53,33 @@ wxRibbonButtonBarButtonBase::GetSmallerSize( size, n = 1 )
 
     wxString  GetLabel() %code{% RETVAL = THIS->label; %};
     wxString  GetHelpString() %code{% RETVAL = THIS->help_string; %};
-    wxBitmap* GetBitmapLarge() %code{% RETVAL = new wxBitmap(THIS->bitmap_large); %};
-    wxBitmap* GetBitmapLargeDisabled() %code{% RETVAL = new wxBitmap(THIS->bitmap_large_disabled); %};
-    wxBitmap* GetBitmapSmall() %code{% RETVAL = new wxBitmap(THIS->bitmap_small); %};
-    wxBitmap* GetBitmapSmallDisabled() %code{% RETVAL = new wxBitmap(THIS->bitmap_small_disabled); %};
+    /* the bitmaps are kept by the bar, not by the button: always a null bitmap */
+    wxBitmap* GetBitmapLarge() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* GetBitmapLargeDisabled() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* GetBitmapSmall() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* GetBitmapSmallDisabled() %code{% RETVAL = new wxBitmap(); %};
     
     /* wxRibbonButtonBarButtonSizeInfo sizes[3]; */
     
-    Wx_UserDataO* GetClientData() %code{% RETVAL = (Wx_UserDataO*)(THIS->client_data); %};
+    Wx_UserDataO* GetClientData() %code{% RETVAL = (Wx_UserDataO*)(THIS->client_data.GetClientData()); %};
     int GetId() %code{% RETVAL = THIS->id; %};
     wxRibbonButtonKind GetKind() %code{% RETVAL = THIS->kind; %};
     long GetState() %code{% RETVAL = THIS->state; %};
     
     void SetClientData ( Wx_UserDataO* clientdata )
        %code{%
-            delete THIS->client_data;
-            THIS->client_data = clientdata;
+            delete (Wx_UserDataO*)(THIS->client_data.GetClientData());
+            THIS->client_data.SetClientData( clientdata );
         %};
     
     /* documented ?? names */
     wxString  label() %code{% RETVAL = THIS->label; %};
     wxString  help_string() %code{% RETVAL = THIS->help_string; %};
-    wxBitmap* bitmap_large() %code{% RETVAL = new wxBitmap(THIS->bitmap_large); %};
-    wxBitmap* bitmap_large_disabled() %code{% RETVAL = new wxBitmap(THIS->bitmap_large_disabled); %};
-    wxBitmap* bitmap_small() %code{% RETVAL = new wxBitmap(THIS->bitmap_small); %};
-    wxBitmap* bitmap_small_disabled() %code{% RETVAL = new wxBitmap(THIS->bitmap_small_disabled); %};
-    Wx_UserDataO* client_data() %code{% RETVAL = (Wx_UserDataO*)(THIS->client_data); %};
+    wxBitmap* bitmap_large() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* bitmap_large_disabled() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* bitmap_small() %code{% RETVAL = new wxBitmap(); %};
+    wxBitmap* bitmap_small_disabled() %code{% RETVAL = new wxBitmap(); %};
+    Wx_UserDataO* client_data() %code{% RETVAL = (Wx_UserDataO*)(THIS->client_data.GetClientData()); %};
     int id() %code{% RETVAL = THIS->id; %};
     wxRibbonButtonKind kind() %code{% RETVAL = THIS->kind; %};
     long state() %code{% RETVAL = THIS->state; %};

@@ -9,12 +9,17 @@
 /////////////////////////////////////////////////////////////////////////////
 ///
 // declaration for this class is in src/ribbon/gallery.cpp which we
-// cannot include so we need it here
+// cannot include so we need it here. The data members must match the
+// wxWidgets version in use exactly: review them for every release.
 //
 /////////////////////////////////////////////////////////////////////////////
 
 #ifndef _WXPERL_RIBBON_GALLERY_ITEM_DECL_H_
 #define _WXPERL_RIBBON_GALLERY_ITEM_DECL_H_
+
+#if WXPERL_W_VERSION_GE( 3, 3, 3 )
+#include <wx/bmpbndl.h>
+#endif
 
 class wxRibbonGalleryItem
 {
@@ -26,8 +31,19 @@ public:
     }
 
     void SetId(int id) {m_id = id;}
+#if WXPERL_W_VERSION_GE( 3, 3, 3 )
+    void SetBitmap(const wxBitmap& bitmap)
+    {
+        m_bitmap = bitmap;
+#if WXPERL_W_VERSION_GE( 3, 4, 0 )
+        m_bitmap_disabled = wxBitmapBundle();
+#endif
+    }
+    wxBitmap GetBitmap() const {return m_bitmap.GetBitmap(wxDefaultSize);}
+#else
     void SetBitmap(const wxBitmap& bitmap) {m_bitmap = bitmap;}
     const wxBitmap& GetBitmap() const {return m_bitmap;}
+#endif
     void SetIsVisible(bool visible) {m_is_visible = visible;}
     void SetPosition(int x, int y, const wxSize& size)
     {
@@ -42,7 +58,17 @@ public:
     void *GetClientData() const {return m_client_data.GetClientData();}
 
 protected:
+#if WXPERL_W_VERSION_GE( 3, 3, 3 )
+    wxBitmapBundle m_bitmap;
+#else
     wxBitmap m_bitmap;
+#endif
+#if WXPERL_W_VERSION_GE( 3, 4, 0 )
+    wxBitmapBundle m_bitmap_disabled;
+#endif
+#if WXPERL_W_VERSION_GE( 3, 3, 4 )
+    wxString m_label;
+#endif
     wxClientDataContainer m_client_data;
     wxRect m_position;
     int m_id;
