@@ -42,7 +42,7 @@ package Wx::BitmapDataObject;   @ISA = qw(Wx::DataObjectSimple);
 package Wx::PlDropTarget;       @ISA = qw(Wx::DropTarget);
 package Wx::TextDropTarget;     @ISA = qw(Wx::DropTarget);
 package Wx::FileDropTarget;     @ISA = qw(Wx::DropTarget);
-package Wx::URLDataObject;      @ISA = qw(Wx::DataObject);
+package Wx::URLDataObject;      @ISA = Wx::wxMSW() || Wx::wxGTK() ? qw(Wx::DataObjectComposite) : qw(Wx::TextDataObject);
 
 use strict;
 

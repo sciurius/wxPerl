@@ -359,6 +359,7 @@ static wxPlINH inherit[] =
     I( PropertySheetDialog, Dialog )
     I( AnimationCtrl,   Control )
 
+    I( EventBlocker,    EvtHandler )
     I( Validator,       EvtHandler )
     I( PlValidator,     Validator )
 
@@ -370,10 +371,19 @@ static wxPlINH inherit[] =
     I( Pen,             GDIObject )
     I( Palette,         GDIObject )
 
+#if WXPERL_W_VERSION_GE( 3, 3, 0 )
+    I( ReadOnlyDC,      Object )
+    I( DC,              ReadOnlyDC )
+#endif
     I( WindowDC,        DC )
     I( ClientDC,        WindowDC )
     I( BufferedDC,      MemoryDC )
     I( BufferedPaintDC, BufferedDC )
+#if wxALWAYS_NATIVE_DOUBLE_BUFFER
+    I( AutoBufferedPaintDC, PaintDC )
+#else
+    I( AutoBufferedPaintDC, BufferedPaintDC )
+#endif
     I( SVGFileDC,       DC )
     I( MirrorDC,        DC )
     I( GCDC,            DC )

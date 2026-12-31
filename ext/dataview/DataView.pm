@@ -42,6 +42,7 @@ package Wx::DataViewCustomRenderer; @ISA = qw(Wx::DataViewRenderer);
 package Wx::DataViewToggleRenderer; @ISA = qw(Wx::DataViewCustomRenderer);
 package Wx::DataViewIconTextRenderer; @ISA = qw(Wx::DataViewCustomRenderer);
 package Wx::DataViewBitmapRenderer; @ISA = qw(Wx::DataViewCustomRenderer);
+package Wx::DataViewSpinRenderer; @ISA = qw(Wx::DataViewCustomRenderer);
 package Wx::DataViewTextRendererAttr; @ISA = qw(Wx::DataViewTextRenderer);
 package Wx::DataViewProgressRenderer; @ISA = qw(Wx::DataViewCustomRenderer);
 package Wx::DataViewEvent; @ISA = qw(Wx::NotifyEvent);
