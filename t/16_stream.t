@@ -3,8 +3,9 @@
 use strict;
 use Wx qw(wxBITMAP_TYPE_ICO);
 use lib './t';
-use Test::More 'tests' => 8;
+use Test::More 'tests' => 13;
 use Fatal qw(open);
+use File::Temp;
 
 my $app = Wx::SimpleApp->new;
 Wx::InitAllImageHandlers;
@@ -58,3 +59,22 @@ SKIP: {
     is( $img->GetWidth, 32 );
 }
 
+# Wx::InputStream::READLINE
+SKIP: {
+    eval { require Wx::FS };
+    skip 'Wx::FS required', 5 if $@;
+
+    my( $out, $file ) = File::Temp::tempfile( UNLINK => 1 );
+    binmode $out;
+    print $out "first\n", 'x' x 100, "\n", "last";
+    close $out;
+
+    my $fsfile = Wx::FileSystem->new->OpenFile( $file );
+    my $fh = $fsfile->GetStream;
+    my $line = <$fh>;
+    ok( $line, 'line read from the stream is true' );
+    is( $line, "first\n" );
+    is( scalar <$fh>, 'x' x 100 . "\n", 'long line' );
+    is( scalar <$fh>, 'last', 'line without newline' );
+    is( scalar <$fh>, undef, 'end of file' );
+}
